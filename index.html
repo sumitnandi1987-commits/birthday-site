@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vedant 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    overflow: hidden;
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: moveBg 60s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-500px,-500px); }
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 25px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+}
+
+.img-container {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #ff4d6d;
+}
+
+.img-container img {
+    width: 100%;
+}
+
+h1 {
+    color: gold;
+    margin: 15px 0;
+}
+
+#message {
+    font-size: 15px;
+    color: #ccc;
+    min-height: 40px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<div class="img-container">
+    <img src="IMG_5419.jpg">
+</div>
+
+<h1>🎉 Happy Birthday Vedant 🎂</h1>
+
+<p id="message"></p>
+
+<button onclick="toggleMusic()">🎵 Play Music</button>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</div>
+
+<script>
+const text = "Wishing you a day filled with love, laughter, and unforgettable memories ❤️";
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 40);
+    }
+}
+typing();
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    if (music.paused) music.play();
+    else music.pause();
+}
+</script>
+
+</body>
+</html>
